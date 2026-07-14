@@ -1,4 +1,4 @@
-# NeonMatch: An Ultra-Fast Limit Order Book in Rust
+# Trading-rs: An Ultra-Fast Limit Order Book in Rust
 
 A lightweight, concurrent, low-latency electronic trading matching engine built completely from scratch using the Rust standard library. No bloated frameworks, no third-party dependencies—just raw systems programming.
 
