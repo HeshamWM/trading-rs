@@ -3,17 +3,27 @@ use std::collections::VecDeque;
 use std::collections::HashMap;
 
 #[derive(Debug, Clone, PartialEq)]
-enum Side{
+pub enum Side{
     Buy,
     Sell,
 }
-
-struct Order {
+pub struct Order {
     id: u64,
-    side: Side,
+    pub side: Side, // Keep Side pub if you need to read it, or use methods
     ticker: String,
     price: u64,
-    quantity: u64
+    quantity: u64,
+}
+
+impl Order {
+    // This public function can access private fields because it's inside engine.rs
+    pub fn new(id: u64, side: Side, ticker: String, price: u64, quantity: u64) -> Self {
+        Order { id, side, ticker, price, quantity }
+    }
+
+    // (Optional) Add public getter methods if other files need to read them safely:
+    pub fn price(&self) -> u64 { self.price }
+    pub fn quantity(&self) -> u64 { self.quantity }
 }
 
 struct OrderBook {
@@ -21,7 +31,7 @@ struct OrderBook {
     asks: BTreeMap<u64, VecDeque<Order>>,
 }
 
-struct Engine {
+pub struct Engine {
     books: HashMap<String, OrderBook>,
 }
 
@@ -49,13 +59,13 @@ impl OrderBook {
 }
 
 impl Engine {
-    fn new() -> Self {
+    pub fn new() -> Self {
         Engine {
             books: HashMap::new(),
         }
     }
 
-    fn process_order(&mut self, mut order: Order) {
+    pub fn process_order(&mut self, mut order: Order) {
         let book = self.books
             .entry(order.ticker.clone())
             .or_insert(OrderBook::new());
@@ -124,13 +134,6 @@ impl Engine {
                 }
             }
             Side::Sell => {
-            // TODO: Implement the Sell logic!
-            // 1. Get the HIGHEST bid price from book.bids. 
-            //    Hint: Use .iter_mut().next_back() to get the highest value in a BTreeMap!
-            // 2. Check if the incoming order.price is <= the highest_bid_price.
-            // 3. Print a trade execution and pop the buyer's order from the queue.
-            // 4. Set order_filled = true.
-                    // Keep looping until our order is filled OR there are no more sellers we can afford
                 while order.quantity > 0 {
                     let mut price_to_remove: Option<u64> = None;
 
